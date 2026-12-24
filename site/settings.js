@@ -1,5 +1,5 @@
 // What the visitor chose last time. Storage can be blocked, and the site works without it.
-export function recall(key) { try { return localStorage.getItem(key); } catch { return null; } }
+function recall(key) { try { return localStorage.getItem(key); } catch { return null; } }
 export function remember(key, value) { try { localStorage.setItem(key, value); } catch { /* not kept */ } }
 export function startsDark() {
   const saved = recall('mode');

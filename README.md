@@ -9,11 +9,12 @@ A website that shows one classical Japanese haiku a day, matched to the season w
 - **Season:** March to May is spring in the north and autumn in the south, and so on. The hemisphere is guessed from the browser's time zone. Pressing the season's name switches it, and the choice is remembered.
 - **Poem:** each season's haiku are shuffled with a seed made from the year and the season, then shown one a day. Everyone in a hemisphere sees the same poem, and none repeats within a season. December to February counts as one season, under the year of its December.
 - **Kana:** the obsolete ゐ and ゑ are shown as い and え, in the poems and the furigana. `haiku.json` keeps the source's spelling.
-- **Day:** the poem changes at the reader's own midnight. Later stops at today.
+- **Day:** the poem changes at the reader's own midnight. The right arrow stops at today.
 - **Read a human translated one:** this button picks one of the 40 poems with a named translator and goes to the last day it was shown.
 
 ```bash
 npm test                                      # Node 22 or later, nothing to install
+npm run test:browser                          # optional: visits About and comes back, in headless Chrome
 ./build.sh                                    # puts the site and haiku.json in _site/
 python3 -m http.server -d _site               # then open http://localhost:8000
 ```

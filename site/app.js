@@ -2,6 +2,7 @@ import { haikuFor, hemisphereOf, lastShown } from './pick.js';
 import { modernKana } from './kana.js';
 import { Backdrop, THEMES } from './scene.js';
 import { homeHemisphere, remember, startsDark } from './settings.js';
+import { TRANSLATORS } from './translators.js';
 
 const SEASONS = {
   winter: { en: 'Winter', ja: '冬', icon: 'M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.7 4.6L12 6.8l2.3-2.2M9.7 19.4l2.3-2.2 2.3 2.2M4.6 11l3-.9-.7-3.1M19.4 13l-3 .9.7 3.1M4.6 13l3 .9-.7 3.1M19.4 11l-3-.9.7-3.1' },
@@ -13,7 +14,6 @@ const HEMISPHERES = { north: { en: 'North', ja: '北半球' }, south: { en: 'Sou
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const SUN = 'M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41';
 const MOON = 'M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z';
-const TRANSLATORS = { 'chamberlain-1911': 'Basil Hall Chamberlain', 'porter-1911': 'William N. Porter', 'hearn-1900': 'Lafcadio Hearn' };
 const FADE = 550;
 
 const $ = (id) => document.getElementById(id);

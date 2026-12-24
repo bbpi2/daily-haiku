@@ -39,7 +39,7 @@ function generator(text) {
 }
 
 // The season's haiku in the random order they are shown that year.
-export function orderFor(haiku, season, year) {
+function orderFor(haiku, season, year) {
   const pool = haiku.filter((h) => h.season === season).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const random = generator(year + '-' + season);
   for (let k = pool.length - 1; k > 0; k--) {

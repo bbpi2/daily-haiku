@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { modernKana } from '../site/kana.js';
 import { haikuFor, hemisphereOf, lastShown, seasonOn } from '../site/pick.js';
+import { TRANSLATORS } from '../site/translators.js';
 
 const haiku = JSON.parse(readFileSync(new URL('../haiku.json', import.meta.url), 'utf8'));
 const NORTH = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'];
@@ -78,6 +79,6 @@ test('every haiku has what the page shows', () => {
     assert.equal(plain(h.author_furigana), h.author_standard, h.id);
     for (const k of ['author_birth_year', 'author_death_year']) assert.ok(Number.isInteger(h[k]), `${h.id} ${k}`);
     for (const k of ['english', 'kigo_english', 'author_romaji']) assert.ok(h[k], `${h.id} ${k}`);
-    assert.ok(['ai', 'chamberlain-1911', 'porter-1911', 'hearn-1900'].includes(h.translation), h.id);
+    assert.ok(h.translation === 'ai' || h.translation in TRANSLATORS, h.id);
   }
 });
