@@ -52,7 +52,13 @@ function lines(poem) {
   });
 }
 
-const state = { today: midnight(new Date()), date: midnight(new Date()), hemisphere: homeHemisphere(hemisphereOf), dark: startsDark() };
+// The day being read is kept in this history entry, so coming back from About returns to it. A new visit starts at today.
+function dayLeft(today) {
+  const day = midnight(new Date(history.state?.day ?? today));
+  return day < today ? day : today;
+}
+
+const state = { today: midnight(new Date()), date: dayLeft(midnight(new Date())), hemisphere: homeHemisphere(hemisphereOf), dark: startsDark() };
 let haiku, backdrop, timer, current = {};
 
 function draw() {
@@ -91,6 +97,7 @@ function draw() {
 // The words fade when the poem changes. The scene fades only when the season or the light does.
 function turn(change) {
   Object.assign(state, change);
+  history.replaceState(state.date < state.today ? { day: +state.date } : null, '');
   const next = haikuFor(haiku, state.date, state.hemisphere);
   page.classList.toggle('hush', next.poem.id !== current.id);
   page.classList.toggle('turning', next.season !== current.season || state.dark !== current.dark);

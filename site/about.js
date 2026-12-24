@@ -21,3 +21,9 @@ for (const [key, name] of [['chamberlain-1911', 'Translated by Basil Hall Chambe
     item.append(` (${h.author_romaji})`);
   }
 }
+
+// Goes back to the day that was being read. Opened any other way, the arrow is a plain link to today.
+document.querySelector('.arrow').addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || history.length < 2 || document.referrer !== new URL('./', location.href).href) return;
+  e.preventDefault(); history.back();
+});
