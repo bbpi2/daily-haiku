@@ -1,0 +1,81 @@
+/* The season's colours are set on .page (or the about page's body) by script. */
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { color: inherit; font: inherit; }
+button { padding: 0; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.page, .about-page { --serif: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-family: var(--serif); }
+.page { position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; background: var(--wall, #f6f0e5); color: var(--ink, #2d231d); transition: background-color 1.2s ease, color 1.2s ease; }
+.content { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity 0.6s ease; }
+#still { filter: blur(1.6px); }
+#summer { background: var(--sky); opacity: 0; }
+#summer canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#far { filter: blur(9px); opacity: var(--far); }
+#near { filter: blur(2px); opacity: var(--near); }
+.moon { position: absolute; left: 50%; top: 9%; width: clamp(230px, 32vw, 420px); aspect-ratio: 1; margin-left: clamp(-190px, -14vw, -110px); border-radius: 50%; background: var(--moon); filter: blur(3px); }
+.is-summer #summer { opacity: 1; }
+.is-summer #still, .is-summer #air { opacity: 0; }
+.page.turning .layer { opacity: 0; }
+
+.words { transition: opacity 0.5s ease; }
+.hush .words { opacity: 0; }
+
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px clamp(22px, 5vw, 64px) 0; }
+.stack { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; line-height: 1.3; min-height: 44px; margin: 0; white-space: nowrap; text-align: left; }
+.stack.middle { align-items: center; }
+.ja { display: flex; align-items: center; gap: 4px; font-size: 16px; }
+.en { font-size: 12.5px; }
+.swap { margin-left: 5px; }
+.tools { display: flex; margin-right: -11px; }
+.icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+
+main { flex: 1; display: flex; flex-wrap: wrap; flex-direction: row-reverse; align-content: stretch; align-items: flex-start; gap: 28px 40px; padding: clamp(28px, 6vw, 72px) clamp(22px, 5vw, 64px) 20px; }
+#poem { flex: 0 0 auto; margin: 0 clamp(0px, 5vw, 72px) 0 0; writing-mode: vertical-rl; font-family: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.95; letter-spacing: 0.12em; }
+#poem > span { display: block; white-space: nowrap; }
+#poem > span:nth-child(2) { padding-top: 1.4em; }
+#poem > span:nth-child(3) { padding-top: 2.8em; }
+#poem rt { font-size: 0.46em; letter-spacing: 0; line-height: 1.1; }
+/* Keeps the readings of neighbouring kanji apart. */
+ruby + ruby { margin-inline-start: 0.14em; }
+.season-word { color: var(--accent); }
+#notes { flex: 1 1 290px; align-self: flex-end; display: flex; flex-direction: column; gap: 16px; }
+#notes p { margin: 0; }
+#notes rt { font-size: 10.5px; letter-spacing: 0; line-height: 1.1; }
+#english { font-size: 21px; line-height: 1.6; white-space: pre-line; }
+#poet { font-size: 16px; line-height: 1.9; color: var(--soft); }
+#poet-ja { font-size: 19px; white-space: nowrap; margin-left: 4px; }
+#poet-years { white-space: nowrap; }
+#kigo { display: flex; flex-direction: column; line-height: 1.3; }
+#kigo > :first-child { font-size: 19px; line-height: 1.7; }
+#kigo-en { font-size: 14px; }
+#credit { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; margin: -12px 0; font-size: 14px; line-height: 1.3; }
+#translator { padding: 12px 0; }
+#random { min-height: 44px; text-align: left; }
+#random, #today span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 clamp(22px, 5vw, 64px); }
+.arrow { width: 44px; height: 44px; display: flex; align-items: center; }
+.arrow.right { justify-content: flex-end; }
+.arrow svg { stroke-width: 1.4; }
+nav button[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+/* Keeps its height when Today is hidden, so the page does not move. */
+.links { display: flex; justify-content: center; min-height: 48px; padding: 0 12px 4px; font-size: 12.5px; }
+#today { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; min-height: 44px; }
+#today[hidden] { display: none; }
+
+.about-page { min-height: 100vh; background: var(--wall, #f6f0e5); color: var(--ink, #2d231d); font-size: 17px; line-height: 1.65; }
+.about-page main { display: block; max-width: 640px; margin: 0 auto; padding: 40px clamp(22px, 5vw, 40px) 64px; }
+.about-page h1 { font-size: 30px; font-weight: 400; line-height: 1.3; margin: 24px 0 16px; }
+.about-page h2 { font-size: 20px; font-weight: 400; margin: 36px 0 8px; }
+.about-page p, .about-page ul { margin: 0 0 14px; }
+.about-page ul { padding-left: 1.2em; }
+.about-page a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#credits li { margin-bottom: 14px; }
+#credits [lang="ja"] { display: block; }
+#credits .verse { white-space: pre-line; }
+
+@media (prefers-reduced-motion: reduce) { *, .page { transition: none !important; } }
